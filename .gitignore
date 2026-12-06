@@ -17,3 +17,6 @@ desktop.ini
 .idea/
 # 部署包（由 _tmp/delivery 生成，用脚本重建）
 painradar.zip
+
+# 视频制作工作目录（截图、帧、中间文件）
+_video/

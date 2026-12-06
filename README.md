@@ -1,4 +1,4 @@
-# PainRadar 痛点雷达
+﻿# PainRadar 痛点雷达
 
 > 把「老外的抱怨」反推成可以出海的中国货。
 > 知乎黑客松 S3 湾区共创季 · 赛道三 AI × 出海
@@ -14,6 +14,11 @@
 ![品类池兜底](assets/demo-open.png)
 
 ---
+
+## 在线看
+
+- Demo：https://deaf-503.github.io/painradar/
+- 介绍视频（2 分 05 秒）：https://deaf-503.github.io/painradar/intro.html
 
 ## 评委 3 分钟路线
 

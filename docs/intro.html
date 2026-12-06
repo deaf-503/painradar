@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PainRadar 痛点雷达 · 项目介绍视频</title>
+<style>
+  :root { --ink:#0d1b2a; --muted:#5b6b82; --line:#e2e8f2; --accent:#0f766e; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #f6f8fb; color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                 "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 32px 20px 64px; }
+  .crumb { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+  .crumb a { color: var(--accent); text-decoration: none; }
+  h1 { font-size: 26px; margin: 0 0 8px; letter-spacing: .2px; }
+  .sub { color: var(--muted); font-size: 15px; margin: 0 0 22px; line-height: 1.7; }
+  .player {
+    background: #0a1424; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 10px 30px rgba(16, 32, 56, .16);
+  }
+  video { display: block; width: 100%; height: auto; background: #0a1424; }
+  .meta {
+    display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0;
+    font-size: 13px; color: var(--muted);
+  }
+  .meta span { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
+  .chapters { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 20px; }
+  .chapters h2 { font-size: 15px; margin: 0 0 10px; }
+  .chapters ol { margin: 0; padding-left: 20px; color: var(--muted); font-size: 14px; line-height: 2; }
+  .foot { margin-top: 26px; font-size: 13px; color: var(--muted); line-height: 1.8; }
+  .foot a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb">
+    <a href="./">PainRadar Demo</a> / 项目介绍视频
+  </div>
+
+  <h1>PainRadar 痛点雷达 · 项目介绍</h1>
+  <p class="sub">
+    把「老外的抱怨」反推成可以出海的中国货。<br />
+    知乎黑客松 S3 湾区共创季 · 赛道三 AI × 出海
+  </p>
+
+  <div class="player">
+    <video id="v" controls preload="metadata" poster="../assets/demo-home.png">
+      <source src="./painradar-intro-720p.mp4" type="video/mp4" />
+      你的浏览器不支持 video 标签，<a href="./painradar-intro-720p.mp4">点这里下载视频</a>。
+    </video>
+  </div>
+
+  <div class="meta">
+    <span>2 分 05 秒</span>
+    <span>1280 × 720</span>
+    <span>中文配音 · 中文字幕</span>
+    <span>2026-12-06</span>
+  </div>
+
+  <div class="chapters">
+    <h2>章节</h2>
+    <ol>
+      <li>0:00　片头：把老外的抱怨反推成中国货</li>
+      <li>0:09　现状：先有货再找市场，等你看到就晚了</li>
+      <li>0:27　我们反过来：痛点证据 → 1688 供给 → 出海体检</li>
+      <li>0:39　输入一句吐槽，页面回显「我把这句话理解成了什么」</li>
+      <li>1:14　出海体检：认证、电压、体积重、海外铺满没有</li>
+      <li>1:32　库里没有的场景：不给死路，给线索与入口</li>
+      <li>1:45　打分口径：五个维度，一百分</li>
+      <li>1:55　收尾</li>
+    </ol>
+  </div>
+
+  <p class="foot">
+    Demo：<a href="./">deaf-503.github.io/painradar</a> ·
+    源码：<a href="https://github.com/deaf-503/painradar">github.com/deaf-503/painradar</a><br />
+    视频由脚本生成（截图 + 幻灯片 + 中文语音合成），可在仓库 <code>_video/make_video.py</code> 中复现。
+  </p>
+</div>
+
+<script>
+  // 点章节文字跳到对应时间
+  document.querySelectorAll('.chapters li').forEach(function (li) {
+    var m = li.textContent.match(/(\d+):(\d+)/);
+    if (!m) return;
+    var t = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+    li.style.cursor = 'pointer';
+    li.title = '跳到 ' + m[0];
+    li.addEventListener('click', function () {
+      var v = document.getElementById('v');
+      v.currentTime = t;
+      v.play();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
