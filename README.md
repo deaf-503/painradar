@@ -1,4 +1,4 @@
-﻿# PainRadar 痛点雷达
+﻿# PainRadar 痛点雷达 <img src="assets/icon/icon-64.png" width="48" align="right" alt="icon" />
 
 > 把「老外的抱怨」反推成可以出海的中国货。
 > 知乎黑客松 S3 湾区共创季 · 赛道三 AI × 出海
