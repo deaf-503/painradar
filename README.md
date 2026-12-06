@@ -15,6 +15,8 @@
 
 ---
 
+![PainRadar 封面](assets/cover-1280x720.jpg)
+
 ## 在线看
 
 - Demo：https://deaf-503.github.io/painradar/
