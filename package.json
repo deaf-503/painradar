@@ -1,0 +1,13 @@
+{
+  "name": "painradar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PainRadar 痛点雷达 — 把海外消费者的抱怨，反查成可出海的中国小商品",
+  "scripts": {
+    "start": "node server.js",
+    "snapshot": "node scripts/snapshot.mjs",
+    "test": "node scripts/selftest.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

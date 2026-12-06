@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PainRadar 痛点雷达 · 把老外的抱怨变成中国的货</title>
+<meta name="description" content="输入一个海外生活场景，10 秒反查出痛点证据、可对标的中国小商品与出海体检报告。" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%234f7cff'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%232bd9c8'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="14" fill="#4f7cff"/>
+      <circle cx="16" cy="16" r="8" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.6"/>
+      <circle cx="16" cy="16" r="3.6" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.4"/>
+      <circle cx="16" cy="16" r="2.2" fill="#2bd9c8"/>
+    </svg>
+    PainRadar <small>痛点雷达</small>
+  </div>
+  <div class="spacer"></div>
+  <span class="chip-track">赛道三 · AI × 出海</span>
+  <a class="tb-link" href="#" id="btn-about">方法说明</a>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow"><i></i> PAIN → PRODUCT → SHIP</div>
+    <h1>把「老外的抱怨」<br />反推成<em>可以出海的中国货</em></h1>
+    <p class="lede">
+      输入一句吐槽——英文的也行，中文的也行，只写「露营」也行。PainRadar 会沿着
+      <b>痛点证据 → 1688 供给 → 出海体检</b> 走一遍：
+      这条抱怨真的有人反复说吗？国内有没有现成的货？它能不能过认证、扛得住运费、拍得出 15 秒视频。
+    </p>
+
+    <form class="searchbar" id="form">
+      <input id="q" autocomplete="off" spellcheck="false"
+             placeholder="直接吐槽：my faucet splashes everywhere" />
+      <button class="btn-go" id="go" type="submit">分析这个场景</button>
+    </form>
+
+    <div class="chips" id="chips"></div>
+
+    <div class="hero-foot">
+      <span><b id="stat-scenes">8</b> 个家庭场景</span>
+      <span><b id="stat-pains">17</b> 条真实痛点</span>
+      <span><b id="stat-products">13</b> 个候选国货</span>
+      <span>证据来自知乎开放平台与公开报道</span>
+      <button class="live-toggle" id="btn-live" type="button" hidden
+              title="开着它，每次分析会真的去知乎开放平台搜一次（本机有 zhihu-cli 才能用，按次消耗额度）">
+        <i></i><span id="live-label">实时检索</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="degraded" id="degraded"></div>
+  <div class="livebox" id="livebox"></div>
+  <div class="pipeline" id="pipeline"></div>
+  <div class="summary" id="summary"></div>
+
+  <div class="resultbar" id="resultbar" style="display:none">
+    <h2 id="res-title">分析结果</h2>
+    <span class="sub" id="res-sub"></span>
+    <span class="spacer"></span>
+    <button class="ghost" id="btn-copy">复制结论</button>
+    <button class="ghost" id="btn-json">下载 JSON</button>
+    <span class="match" id="res-match" style="display:none"></span>
+  </div>
+  <div id="pains"></div>
+
+  <div class="empty" id="empty">
+    <h3>先看三个真实场景</h3>
+    <p>这三个都是 2025–2026 年在 TikTok 美区真的卖爆的品类，点一下看完整链路。</p>
+    <div class="cards3">
+      <button class="excard" data-q="laundry">
+        <div class="q">熨衣服太麻烦 <span class="arrow">→</span></div>
+        <div class="e">"my ironing board is a whole ritual"</div>
+        <div class="r">便携手持挂烫机 · 美区家电销量第 1 · 累计 40.9 万件</div>
+      </button>
+      <button class="excard" data-q="kitchen">
+        <div class="q">锅盖铲勺没地方放 <span class="arrow">→</span></div>
+        <div class="e">"where do I put the lid while cooking?"</div>
+        <div class="r">加深底盘汤勺托架 · 1688 拿货 2–3 元 · 卖 $10.99</div>
+      </button>
+      <button class="excard" data-q="ice">
+        <div class="q">冰块永远不够用 <span class="arrow">→</span></div>
+        <div class="e">"fridge ice takes 4 hours"</div>
+        <div class="r">便携制冰机 · 单月 2.17 万台 · 单品 1980 万美元</div>
+      </button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <div>
+      <h4>PainRadar 痛点雷达</h4>
+      <p>一个给跨境小团队用的「抱怨反查器」：不问你想卖什么，先问老外在哪里骂。</p>
+      <p>知乎黑客松 S3 湾区共创季 · 赛道三 AI × 出海</p>
+    </div>
+    <div>
+      <h4>数据与合规</h4>
+      <ul>
+        <li>证据来自知乎开放平台检索结果与公开报道，每条痛点都标了关键数据，可回原文核对。</li>
+        <li>不做批量爬取、不抓取用户隐私数据。</li>
+        <li>成本 / 售价为公开报道口径或区间估计，仅供选品初筛。</li>
+      </ul>
+    </div>
+    <div>
+      <h4>怎么打分</h4>
+      <ul>
+        <li>痛点强度 40 分：提及频次 + 情绪强度 + 来源数</li>
+        <li>供给空间 25 分：终端售价 / 1688 拿货价的倍数</li>
+        <li>可落地 20 分：认证、电压、体积重、内容可拍性</li>
+        <li>海外空白 15 分：渗透度越高分越低，已铺满的品总分会被封顶</li>
+        <li>风险扣分 0–10：专利、易碎、渗透度过高</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 PainRadar</span>
+    <span>Demo 数据为离线快照，可切换实时分析</span>
+    <span id="build-stamp"></span>
+  </div>
+</footer>
+
+<div class="modal" id="modal">
+  <div class="modal-mask" data-close></div>
+  <div class="modal-card">
+    <button class="modal-close" data-close>×</button>
+    <h3>方法说明：我们到底在做什么</h3>
+    <p>传统选品是「我有什么货 → 找渠道卖」。PainRadar 反过来：<b>先找到被反复抱怨的场景，再回去找国内已经成熟的供给</b>。</p>
+    <h4>五步链路</h4>
+    <ol>
+      <li><b>检索</b>：用知乎开放平台的全网搜索 + 站内搜索，按场景关键词找「真实体验类」内容。</li>
+      <li><b>抽取</b>：从长文里抽出一句句具体的麻烦，而不是行业趋势。</li>
+      <li><b>聚类</b>：把同一场景的抱怨归成 3–4 类，避免把同一件事算成三个需求。</li>
+      <li><b>匹配</b>：从 1688 产业带供给库里召回能解决它的中国小商品。</li>
+      <li><b>体检</b>：按认证 / 电压 / 体积重 / 内容可拍性打分，直接告诉你「能不能卖、要改什么」。</li>
+    </ol>
+    <h4>评分口径</h4>
+    <div class="formula">总分 = 痛点强度(0–40) + 供给空间(0–25) + 可落地(0–20) + 海外空白(0–15) − 风险(0–10)</div>
+    <p>≥80 可直接试单 · 65–79 值得试单 · 50–64 需改造 · &lt;50 暂不建议。风险包含专利、易碎和<b>渗透度过高</b>；海外已被铺满（5/5）的品，总分会被压在 74 分以下——它既是被验证的机会，也是正在变红的战场。</p>
+    <h4>「实时检索」开关是什么</h4>
+    <p>跑 <code>npm start</code> 时页面会多一个开关：打开后每次分析都会真的调一次知乎开放平台的搜索，把刚搜到的原始文章贴在最上面。密钥留在服务端，前端拿不到；关掉就只用内置证据。</p>
+    <p>双击打开的单文件版没有这个开关——静态页面放不下密钥，也不该放。演示数据是构建时跑一次就存下来的，所以评委什么时候点、点几次，结果都一样。</p>
+    <h4>为什么不做评论爬虫</h4>
+    <p>批量爬取既违反平台规则，也会把「个别极端吐槽」当成普遍需求。我们只用可回溯的公开内容做<b>信号</b>，最终仍要靠小批量试单验证。</p>
+    <h4>点「打开知乎」提示「请求存在异常」（40362）？</h4>
+    <p>这不是链接失效，是知乎对<b>这次请求的来源</b>做了判断。最典型的一种：从本地文件（双击打开的 html）里点链接过去，会被拦；把同一个链接<b>粘到地址栏回车</b>就正常。浏览器插件（广告拦截、脚本管理）和代理网络也会触发同样的判断。</p>
+    <p>所以证据不依赖外链：每条痛点下直接写了<b>关键数据</b>（销量、价格、拿货价），还能在页内展开原文要点。外链只是回溯用——点不开就点旁边的「复制链接」，粘到地址栏或知乎 App 里看。</p>
+  </div>
+</div>
+
+<script src="/app.js" type="module"></script>
+</body>
+</html>
